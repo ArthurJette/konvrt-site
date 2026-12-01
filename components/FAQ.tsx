@@ -12,9 +12,9 @@ type QA = { question: string; answer: string };
 
 const faq: QA[] = [
   {
-    question: "Quelle est la différence entre OPERATOR et Site Web ?",
+    question: "Quelle est la différence entre OPERATOR, Site Web et ACADEMY ?",
     answer:
-      "OPERATOR diagnostique ce qui freine votre activité — commercial, marketing, process — puis construit les automatisations qui prennent en charge vos tâches répétitives. Site Web vous rend visible et convertit vos visiteurs en clients, avec des mises à jour automatiques chaque mois. Les deux systèmes sont complémentaires, mais chacun reste vendable seul.",
+      "OPERATOR diagnostique ce qui freine votre activité — commercial, marketing, process — puis construit les automatisations qui prennent en charge vos tâches répétitives. Site Web vous rend visible et convertit vos visiteurs en clients, avec des mises à jour automatiques chaque mois. ACADEMY forme vos dirigeants et vos équipes à l'intelligence artificielle, pour une autonomie durable au quotidien. Les trois systèmes sont complémentaires, mais chacun reste vendable seul.",
   },
   {
     question: "En quoi consiste l'audit OPERATOR ?",
@@ -27,6 +27,17 @@ const faq: QA[] = [
       "Oui. La mise à jour automatique fait partie du système Site Web en standard, pas en option. Vous n'avez rien à toucher.",
   },
   {
+    question: "Qui anime les formations ACADEMY ?",
+    answer:
+      "Arthur Jette, fondateur de KONVRT, anime personnellement les formations et le coaching ACADEMY.",
+  },
+  {
+    question:
+      "Les formations ACADEMY s'adressent-elles aux dirigeants ou aux équipes ?",
+    answer:
+      "Les deux. ACADEMY commence par une sensibilisation des dirigeants aux enjeux et à la stratégie, puis forme les collaborateurs par métier sur des cas concrets, et accompagne l'adoption dans la durée.",
+  },
+  {
     question: "Est-ce que je m'engage sur la durée ?",
     answer:
       "Non. Le premier échange se fait sans engagement — un email ou un appel pour regarder ensemble ce qui peut bouger pour votre activité, et à quel horizon.",
@@ -34,12 +45,12 @@ const faq: QA[] = [
   {
     question: "KONVRT travaille-t-il avec des entreprises partout en France ?",
     answer:
-      "Oui, nous accompagnons des TPE et PME partout en France.",
+      "Oui, avec une présence particulière dans les Hauts-de-France.",
   },
   {
-    question: "Comment demander un devis ou un audit ?",
+    question: "Comment demander un devis, un audit ou une formation ?",
     answer:
-      "Directement par email à arthur_jette@outlook.fr, ou via les boutons « Demander un devis » / « Demander un audit » de cette page — chaque demande part avec le bon sujet pré-rempli.",
+      "Via le formulaire de contact en bas de page, directement par email à arthur_jette@outlook.fr, ou par téléphone. Les boutons « Demander un audit », « Demander un devis » et « Découvrir ACADEMY » de cette page pointent vers le formulaire avec l'offre déjà présélectionnée.",
   },
 ];
 
