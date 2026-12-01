@@ -4,16 +4,12 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-const EMAIL = "arthur_jette@outlook.fr";
-const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
-  "Prise de contact — KONVRT"
-)}`;
-
 const anchors: Array<{ href: string; label: string }> = [
-  { href: "#services", label: "Services" },
-  { href: "#pourquoi", label: "Pourquoi KONVRT" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#services", label: "Services" },
+  { href: "/academy", label: "ACADEMY" },
+  { href: "/#pourquoi", label: "Pourquoi KONVRT" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 /**
@@ -63,7 +59,7 @@ export default function Header() {
         } transition-all duration-300 ease-out-expo`}
       >
         <a
-          href="#top"
+          href="/#top"
           aria-label="KONVRT — retour en haut"
           className="inline-flex shrink-0 items-center"
           onClick={() => setMenuOpen(false)}
@@ -97,7 +93,7 @@ export default function Header() {
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <a
-            href={MAILTO}
+            href="/#contact"
             className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-fluid-body font-medium text-white shadow-[0_10px_30px_-12px_rgba(79,70,229,0.55)] transition-all duration-300 ease-out-expo hover:bg-primary-hover hover:shadow-[0_16px_40px_-14px_rgba(124,58,237,0.6)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             Prendre contact

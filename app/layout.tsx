@@ -23,12 +23,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "KONVRT — Diagnostiquer. Automatiser. Performer.",
   description:
-    "Pour les TPE et PME, KONVRT installe deux systèmes complémentaires — OPERATOR pour diagnostiquer et automatiser, Site Web pour être visible et convertir — afin que votre performance ne dépende plus de vous.",
+    "Pour les TPE et PME, KONVRT installe trois systèmes complémentaires — OPERATOR pour diagnostiquer et automatiser, Site Web (Présence) pour être visible et convertir, ACADEMY pour former vos équipes à l'IA — afin que votre performance ne dépende plus de vous.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "KONVRT — Diagnostiquer. Automatiser. Performer.",
     description:
-      "Deux systèmes complémentaires — OPERATOR et Site Web — pour que votre entreprise automatise ce qui doit tourner, soit visible et convertisse.",
+      "Trois systèmes complémentaires — OPERATOR, Site Web et ACADEMY — pour que votre entreprise automatise ce qui doit tourner, soit visible, convertisse et monte en compétence IA.",
     locale: "fr_FR",
     type: "website",
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "KONVRT — Diagnostiquer. Automatiser. Performer.",
     description:
-      "Deux systèmes complémentaires — OPERATOR et Site Web — pour que votre entreprise automatise ce qui doit tourner, soit visible et convertisse.",
+      "Trois systèmes complémentaires — OPERATOR, Site Web et ACADEMY — pour que votre entreprise automatise ce qui doit tourner, soit visible, convertisse et monte en compétence IA.",
   },
   robots: { index: true, follow: true },
 };

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import ContactForm from "./ContactForm";
 import Founder from "./Founder";
 import Reveal from "./Reveal";
 
@@ -59,33 +61,25 @@ export default function Contact() {
           </div>
 
           <Reveal delay={0.24}>
-            <div className="mt-12 flex flex-col items-center gap-5">
-              <a
-                href={MAILTO}
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 sm:px-8 sm:py-4 text-fluid-body font-medium text-white shadow-[0_12px_40px_-14px_rgba(79,70,229,0.6)] transition-all duration-300 ease-out-expo hover:bg-primary-hover hover:shadow-[0_20px_50px_-16px_rgba(124,58,237,0.7)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-              >
-                Écrire à Arthur
-                <span
-                  aria-hidden
-                  className="transition-transform duration-300 ease-out-expo group-hover:translate-x-1"
+            <div className="mt-12">
+              <Suspense fallback={null}>
+                <ContactForm />
+              </Suspense>
+
+              <div className="mt-6 flex flex-col items-center gap-1.5">
+                <a
+                  href={MAILTO}
+                  className="font-display text-sm font-medium text-muted underline-offset-8 transition-colors hover:text-primary hover:underline"
                 >
-                  →
-                </span>
-              </a>
-
-              <a
-                href={MAILTO}
-                className="font-display text-fluid-body font-medium text-muted underline-offset-8 transition-colors hover:text-primary hover:underline"
-              >
-                {EMAIL}
-              </a>
-
-              <a
-                href={`tel:${PHONE_TEL}`}
-                className="text-sm text-muted/80 underline-offset-8 transition-colors hover:text-primary hover:underline"
-              >
-                ou par téléphone &middot; {PHONE_DISPLAY}
-              </a>
+                  Vous préférez écrire directement ? {EMAIL}
+                </a>
+                <a
+                  href={`tel:${PHONE_TEL}`}
+                  className="text-sm text-muted/80 underline-offset-8 transition-colors hover:text-primary hover:underline"
+                >
+                  ou par téléphone &middot; {PHONE_DISPLAY}
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>

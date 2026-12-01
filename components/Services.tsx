@@ -14,16 +14,17 @@ type CardContent =
   | { kind: "stepper"; steps: Step[] };
 
 type Service = {
-  id: "siteweb" | "operator";
+  id: "siteweb" | "operator" | "academy";
   eyebrow: string;
   title: string;
   answer?: string;
   tagline: string;
   content: CardContent;
   ctaLabel: string;
-  ctaSubject: string;
+  ctaSubject?: string;
+  ctaHref?: string;
   jsonLdDescription: string;
-  icon: "siteweb" | "operator";
+  icon: "siteweb" | "operator" | "academy";
 };
 
 const EMAIL = "arthur_jette@outlook.fr";
@@ -59,7 +60,7 @@ const services: Service[] = [
       ],
     },
     ctaLabel: "Demander un audit",
-    ctaSubject: "Demande d'audit KONVRT",
+    ctaHref: "/#contact?offre=operator",
     jsonLdDescription:
       "Système OPERATOR pour TPE et PME, en trois phases séquentielles — chacune vendable seule : Audit Commercial & Marketing pour identifier ce qui freine la croissance, Audit Technique & Automatisation pour cartographier les process et outils et prioriser les automatisations, Construction des automatisations pour prendre en charge les tâches répétitives.",
     icon: "operator",
@@ -81,10 +82,32 @@ const services: Service[] = [
       ],
     },
     ctaLabel: "Demander un devis",
-    ctaSubject: "Demande de devis KONVRT — Site Web",
+    ctaHref: "/#contact?offre=presence",
     jsonLdDescription:
       "Site internet pour TPE et PME : pensé pour convertir dès la première visite, visibilité renforcée sur les moteurs de recherche et les moteurs de réponse conversationnels, mise à jour automatique sans intervention.",
     icon: "siteweb",
+  },
+  {
+    id: "academy",
+    eyebrow: "Système ACADEMY",
+    title: "ACADEMY",
+    answer:
+      "Le système ACADEMY forme vos dirigeants et vos équipes à l'intelligence artificielle — diagnostic de maturité, sensibilisation, formation par métier et coaching continu — pour une autonomie durable au quotidien.",
+    tagline: "Rendre votre entreprise autonome dans son usage de l'IA.",
+    content: {
+      kind: "bullets",
+      items: [
+        "Diagnostic de maturité IA et parcours personnalisé",
+        "Sensibilisation des dirigeants aux enjeux et opportunités",
+        "Formation des collaborateurs, par métier, avec des cas concrets",
+        "Coaching et accompagnement continu de l'adoption",
+      ],
+    },
+    ctaLabel: "Découvrir ACADEMY",
+    ctaHref: "/academy",
+    jsonLdDescription:
+      "Formation, sensibilisation et coaching à l'intelligence artificielle pour les dirigeants et les équipes de TPE/PME/PMI : diagnostic de maturité IA, sensibilisation des dirigeants, formation des collaborateurs par métier, coaching et accompagnement continu.",
+    icon: "academy",
   },
 ];
 
@@ -106,6 +129,25 @@ function ServiceIcon({ variant }: { variant: Service["icon"] }) {
         <path d="M21 11a7 7 0 0 1 0 10" />
         <path d="M7.5 24.5a12 12 0 0 1 0-17" />
         <path d="M24.5 7.5a12 12 0 0 1 0 17" />
+      </svg>
+    );
+  }
+  if (variant === "academy") {
+    // Signal minimaliste : mortier de diplôme stylisé (formation)
+    return (
+      <svg
+        aria-hidden
+        viewBox="0 0 32 32"
+        className="h-7 w-7 text-primary"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.25}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M4 13l12-6 12 6-12 6-12-6z" />
+        <path d="M10 16.5v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
+        <path d="M27 13v7" />
       </svg>
     );
   }
@@ -217,20 +259,21 @@ export default function Services() {
           </Reveal>
           <Reveal delay={0.08}>
             <h2 className="mt-4 pb-[0.25em] font-display text-fluid-h2 font-semibold leading-[1.5] tracking-tightest text-ink">
-              Deux systèmes. Une seule vision de{" "}
+              Trois systèmes. Une seule vision de{" "}
               <span className="text-muted">votre activité.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mt-6 max-w-2xl text-fluid-lead leading-relaxed text-muted">
-              Une présence qui convertit &mdash; et un système qui diagnostique,
-              puis automatise ce qui doit tourner.
+              Une présence qui convertit, un système qui diagnostique puis
+              automatise ce qui doit tourner, et des équipes formées pour en
+              tirer parti.
             </p>
           </Reveal>
         </div>
 
-        {/* Grille des deux cartes */}
-        <ul className="mt-14 grid grid-cols-1 gap-5 sm:mt-16 md:grid-cols-2 md:gap-6">
+        {/* Grille des trois cartes */}
+        <ul className="mt-14 grid grid-cols-1 gap-5 sm:mt-16 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
           {services.map((s, i) => (
             <Reveal key={s.id} as="li" delay={0.08 + i * 0.08}>
               <article className="group relative flex h-full flex-col rounded-2xl border border-ink/[0.08] bg-white/70 p-6 backdrop-blur-sm transition-transform duration-500 ease-out-expo hover:-translate-y-1 sm:p-8">
@@ -271,7 +314,7 @@ export default function Services() {
 
                 <div className="mt-auto flex flex-wrap items-center justify-end gap-3 border-t border-ink/[0.06] pt-6 sm:pt-7">
                   <a
-                    href={mailtoWithSubject(s.ctaSubject)}
+                    href={s.ctaHref ?? mailtoWithSubject(s.ctaSubject ?? "Prise de contact — KONVRT")}
                     className="group/cta inline-flex items-center gap-1.5 font-display text-fluid-body font-medium text-primary underline-offset-8 transition-colors hover:text-primary-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                   >
                     {s.ctaLabel}
@@ -310,7 +353,7 @@ export default function Services() {
               </div>
 
               <a
-                href={mailtoWithSubject("Prise de contact — KONVRT")}
+                href="/#contact"
                 className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 sm:px-7 sm:py-3.5 text-fluid-body font-medium text-white shadow-[0_10px_30px_-12px_rgba(79,70,229,0.55)] transition-all duration-300 ease-out-expo hover:bg-primary-hover hover:shadow-[0_16px_40px_-14px_rgba(124,58,237,0.6)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
                 Prendre contact

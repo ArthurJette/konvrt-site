@@ -20,7 +20,7 @@ export default function Footer() {
       <div className="mx-auto flex w-full max-w-content flex-col items-start gap-8 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div>
           <a
-            href="#top"
+            href="/#top"
             className="font-display text-2xl font-semibold tracking-tightest text-ink transition-colors hover:text-primary"
           >
             KONVRT

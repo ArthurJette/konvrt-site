@@ -3,11 +3,6 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const EMAIL = "arthur_jette@outlook.fr";
-const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
-  "Prise de contact — KONVRT"
-)}`;
-
 /**
  * Floating mobile-only contact button.
  * Appears after the hero and hides on the contact section
@@ -50,14 +45,14 @@ export default function MobileCTA() {
       {visible && (
         <motion.a
           key="mobile-cta"
-          href={MAILTO}
+          href="/#contact"
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
           animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-white shadow-[0_14px_40px_-12px_rgba(79,70,229,0.65)] transition-colors hover:bg-primary-hover md:hidden"
         >
-          Écrire un email →
+          Nous contacter →
         </motion.a>
       )}
     </AnimatePresence>

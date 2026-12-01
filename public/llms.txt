@@ -1,11 +1,12 @@
 # KONVRT
 
-> KONVRT aide les TPE et PME en France à diagnostiquer ce qui freine leur activité, automatiser les tâches qui leur prennent du temps, et être visibles pour convertir leurs visiteurs en clients.
+> KONVRT aide les TPE et PME en France à diagnostiquer ce qui freine leur activité, automatiser les tâches qui leur prennent du temps, être visibles pour convertir leurs visiteurs en clients, et former leurs équipes à l'intelligence artificielle.
 
-KONVRT propose deux systèmes complémentaires, chacun vendable séparément :
+KONVRT propose trois systèmes complémentaires, chacun vendable séparément :
 
 - **OPERATOR** : un audit commercial & marketing, puis un audit technique & automatisation, suivis de la construction des automatisations identifiées pour prendre en charge les tâches répétitives.
-- **Site Web** : un site conçu pour convertir dès la première visite, avec une visibilité renforcée sur les moteurs de recherche et les nouvelles plateformes de réponse conversationnelles, mis à jour automatiquement chaque mois sans intervention du client.
+- **Site Web (Présence)** : un site conçu pour convertir dès la première visite, avec une visibilité renforcée sur les moteurs de recherche et les nouvelles plateformes de réponse conversationnelles, mis à jour automatiquement chaque mois sans intervention du client.
+- **ACADEMY** : formation, sensibilisation et coaching à l'intelligence artificielle pour les dirigeants et les équipes de TPE/PME/PMI, prioritairement dans les Hauts-de-France. Diagnostic de maturité IA, sensibilisation des dirigeants, formation des collaborateurs, programmes par métier, coaching continu — pour rendre l'entreprise autonome dans son usage quotidien de l'IA.
 
 KONVRT accompagne des entreprises partout en France. Le premier échange se fait sans engagement.
 
@@ -17,5 +18,6 @@ KONVRT accompagne des entreprises partout en France. Le premier échange se fait
 
 ## Pages
 
-- [Accueil](https://konvrt.fr/) : présentation des deux systèmes, questions fréquentes, contact
+- [Accueil](https://konvrt.fr/) : présentation des trois systèmes, questions fréquentes, contact
+- [ACADEMY](https://konvrt.fr/academy) : formation et coaching IA en entreprise
 - [Mentions légales](https://konvrt.fr/mentions-legales)
