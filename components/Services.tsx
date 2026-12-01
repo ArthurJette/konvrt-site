@@ -60,7 +60,7 @@ const services: Service[] = [
       ],
     },
     ctaLabel: "Demander un audit",
-    ctaHref: "/#contact?offre=operator",
+    ctaHref: "/?offre=operator#contact-form",
     jsonLdDescription:
       "Système OPERATOR pour TPE et PME, en trois phases séquentielles — chacune vendable seule : Audit Commercial & Marketing pour identifier ce qui freine la croissance, Audit Technique & Automatisation pour cartographier les process et outils et prioriser les automatisations, Construction des automatisations pour prendre en charge les tâches répétitives.",
     icon: "operator",
@@ -82,7 +82,7 @@ const services: Service[] = [
       ],
     },
     ctaLabel: "Demander un devis",
-    ctaHref: "/#contact?offre=presence",
+    ctaHref: "/?offre=presence#contact-form",
     jsonLdDescription:
       "Site internet pour TPE et PME : pensé pour convertir dès la première visite, visibilité renforcée sur les moteurs de recherche et les moteurs de réponse conversationnels, mise à jour automatique sans intervention.",
     icon: "siteweb",
@@ -353,7 +353,7 @@ export default function Services() {
               </div>
 
               <a
-                href="/#contact"
+                href="/#contact-form"
                 className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 sm:px-7 sm:py-3.5 text-fluid-body font-medium text-white shadow-[0_10px_30px_-12px_rgba(79,70,229,0.55)] transition-all duration-300 ease-out-expo hover:bg-primary-hover hover:shadow-[0_16px_40px_-14px_rgba(124,58,237,0.6)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
               >
                 Prendre contact

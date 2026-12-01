@@ -189,7 +189,7 @@ export default function AcademyPage() {
               <Reveal delay={0.24}>
                 <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-5">
                   <a
-                    href="/#contact?offre=academy"
+                    href="/?offre=academy#contact-form"
                     className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 sm:px-7 sm:py-3.5 text-fluid-body font-medium text-white shadow-[0_10px_30px_-12px_rgba(79,70,229,0.55)] transition-all duration-300 ease-out-expo hover:bg-primary-hover hover:shadow-[0_16px_40px_-14px_rgba(124,58,237,0.6)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                   >
                     Former mes collaborateurs
@@ -509,7 +509,7 @@ export default function AcademyPage() {
               <Reveal delay={0.16}>
                 <div className="mt-10 flex flex-col items-center gap-5">
                   <a
-                    href="/#contact?offre=academy"
+                    href="/?offre=academy#contact-form"
                     className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 sm:px-8 sm:py-4 text-fluid-body font-medium text-white shadow-[0_12px_40px_-14px_rgba(79,70,229,0.6)] transition-all duration-300 ease-out-expo hover:bg-primary-hover hover:shadow-[0_20px_50px_-16px_rgba(124,58,237,0.7)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                   >
                     Former mes collaborateurs
@@ -521,7 +521,7 @@ export default function AcademyPage() {
                     </span>
                   </a>
                   <a
-                    href="/#contact"
+                    href="/#services"
                     className="text-fluid-body text-muted underline-offset-8 transition-colors hover:text-ink hover:underline"
                   >
                     Ou revenir vers OPERATOR et PRÉSENCE

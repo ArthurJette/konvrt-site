@@ -9,7 +9,7 @@ const anchors: Array<{ href: string; label: string }> = [
   { href: "/academy", label: "ACADEMY" },
   { href: "/#pourquoi", label: "Pourquoi KONVRT" },
   { href: "/#faq", label: "FAQ" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#contact-form", label: "Contact" },
 ];
 
 /**
@@ -93,7 +93,7 @@ export default function Header() {
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <a
-            href="/#contact"
+            href="/#contact-form"
             className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-fluid-body font-medium text-white shadow-[0_10px_30px_-12px_rgba(79,70,229,0.55)] transition-all duration-300 ease-out-expo hover:bg-primary-hover hover:shadow-[0_16px_40px_-14px_rgba(124,58,237,0.6)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             Prendre contact

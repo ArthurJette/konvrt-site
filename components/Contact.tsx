@@ -61,7 +61,7 @@ export default function Contact() {
           </div>
 
           <Reveal delay={0.24}>
-            <div className="mt-12">
+            <div id="contact-form" className="mt-12 scroll-mt-28">
               <Suspense fallback={null}>
                 <ContactForm />
               </Suspense>

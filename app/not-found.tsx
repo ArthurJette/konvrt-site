@@ -58,7 +58,7 @@ export default function NotFound() {
               </span>
             </a>
             <a
-              href="/#contact"
+              href="/#contact-form"
               className="text-fluid-body text-muted underline-offset-8 transition-colors hover:text-ink hover:underline"
             >
               Nous contacter

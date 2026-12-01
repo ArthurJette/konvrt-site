@@ -45,7 +45,7 @@ export default function MobileCTA() {
       {visible && (
         <motion.a
           key="mobile-cta"
-          href="/#contact"
+          href="/#contact-form"
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
           animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
