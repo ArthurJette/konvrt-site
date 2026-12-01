@@ -115,15 +115,40 @@ const faq: QA[] = [
       "Arthur Jette, fondateur de KONVRT, anime personnellement les formations et le coaching.",
   },
   {
+    question: "Faut-il déjà utiliser l'IA pour suivre ACADEMY ?",
+    answer:
+      "Non. Le diagnostic de maturité IA évalue vos compétences et vos usages existants — qu'ils soient inexistants ou déjà présents mais dispersés — et construit un parcours personnalisé à partir de ce point de départ.",
+  },
+  {
     question:
       "Les formations s'adressent-elles aux dirigeants ou aux équipes ?",
     answer:
       "Les deux. ACADEMY commence par une sensibilisation des dirigeants aux enjeux et à la stratégie, puis forme les collaborateurs par métier sur des cas concrets, et accompagne l'adoption dans la durée.",
   },
   {
+    question: "Les formations ont-elles lieu en présentiel ou à distance ?",
+    answer:
+      "Les deux sont possibles. Le format — présentiel ou distanciel, durée, rythme — se décide avec vous à partir du diagnostic de maturité IA, sans parcours standard imposé.",
+  },
+  {
+    question: "Mes données et celles de mon entreprise sont-elles protégées ?",
+    answer:
+      "Oui, la confidentialité et la sécurité des données font partie intégrante du programme : elles sont travaillées avec vos collaborateurs au même titre que le prompt engineering ou la vérification des réponses, pour des usages de l'IA responsables au quotidien.",
+  },
+  {
+    question: "ACADEMY remplace-t-il OPERATOR ou Site Web ?",
+    answer:
+      "Non, les trois systèmes sont complémentaires et chacun reste vendable seul. ACADEMY forme vos équipes à l'IA ; OPERATOR diagnostique et automatise vos process ; Site Web vous rend visible et convertit. La formation IA peut d'ailleurs révéler des besoins d'automatisation traités ensuite par OPERATOR.",
+  },
+  {
     question: "KONVRT intervient-il partout en France ?",
     answer:
       "Oui, avec une présence particulière dans les Hauts-de-France.",
+  },
+  {
+    question: "Combien coûte une formation ACADEMY ?",
+    answer:
+      "Il n'y a pas de grille tarifaire standard : le parcours est construit avec vous à partir du diagnostic de maturité IA, et le tarif en découle. Contactez-nous pour en discuter, sans engagement.",
   },
 ];
 
