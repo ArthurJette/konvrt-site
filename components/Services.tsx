@@ -306,7 +306,7 @@ export default function Services() {
                   {s.tagline}
                 </p>
 
-                <details className="group/details mt-6">
+                <details className="group/details mt-6 md:mt-auto">
                   <summary className="flex cursor-pointer list-none items-center gap-1.5 font-display text-fluid-body font-medium text-primary/90 underline-offset-8 transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg [&::-webkit-details-marker]:hidden">
                     <span className="group-open/details:hidden">
                       Voir le détail
