@@ -306,11 +306,33 @@ export default function Services() {
                   {s.tagline}
                 </p>
 
-                {s.content.kind === "bullets" ? (
-                  <Bullets items={s.content.items} />
-                ) : (
-                  <Stepper steps={s.content.steps} />
-                )}
+                <details className="group/details mt-6">
+                  <summary className="flex cursor-pointer list-none items-center gap-1.5 font-display text-fluid-body font-medium text-primary/90 underline-offset-8 transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg [&::-webkit-details-marker]:hidden">
+                    <span className="group-open/details:hidden">
+                      Voir le détail
+                    </span>
+                    <span className="hidden group-open/details:inline">
+                      Masquer le détail
+                    </span>
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 20 20"
+                      className="h-4 w-4 shrink-0 transition-transform duration-300 ease-out-expo group-open/details:rotate-180"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.75}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 7.5l5 5 5-5" />
+                    </svg>
+                  </summary>
+                  {s.content.kind === "bullets" ? (
+                    <Bullets items={s.content.items} />
+                  ) : (
+                    <Stepper steps={s.content.steps} />
+                  )}
+                </details>
 
                 <div className="mt-auto flex flex-wrap items-center justify-end gap-3 border-t border-ink/[0.06] pt-6 sm:pt-7">
                   <a
