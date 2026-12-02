@@ -60,8 +60,8 @@ const services: Service[] = [
         },
       ],
     },
-    ctaLabel: "Demander un audit",
-    ctaHref: "/?offre=operator#contact-form",
+    ctaLabel: "Découvrir OPERATOR",
+    ctaHref: "/operator",
     jsonLdDescription:
       "Système OPERATOR pour TPE et PME, en trois phases séquentielles — chacune vendable seule : Audit Commercial & Marketing pour identifier ce qui freine la croissance, Audit Technique & Automatisation pour cartographier les process et outils et prioriser les automatisations, Construction des automatisations pour prendre en charge les tâches répétitives.",
     icon: "operator",
@@ -83,8 +83,8 @@ const services: Service[] = [
         "Une mise à jour automatique — vous ne touchez à rien",
       ],
     },
-    ctaLabel: "Demander un devis",
-    ctaHref: "/?offre=presence#contact-form",
+    ctaLabel: "Découvrir Site Web",
+    ctaHref: "/presence",
     jsonLdDescription:
       "Site internet pour TPE et PME : pensé pour convertir dès la première visite, visibilité renforcée sur les moteurs de recherche et les moteurs de réponse conversationnels, mise à jour automatique sans intervention.",
     icon: "siteweb",
