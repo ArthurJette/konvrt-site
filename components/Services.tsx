@@ -373,7 +373,7 @@ export default function Services() {
                   )}
                 </details>
 
-                <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-ink/[0.06] pt-6 sm:pt-7">
+                <div className="mt-auto flex flex-wrap items-center justify-end gap-3 border-t border-ink/[0.06] pt-6 sm:pt-7">
                   <a
                     href={s.ctaHref ?? mailtoWithSubject(s.ctaSubject ?? "Prise de contact — KONVRT")}
                     className={`group/cta inline-flex items-center gap-1.5 font-display text-fluid-body font-medium underline-offset-8 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${accentCls.cta}`}
