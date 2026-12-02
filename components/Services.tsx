@@ -314,8 +314,8 @@ export default function Services() {
           {services.map((s, i) => {
             const accentCls = ACCENT_CLASSES[s.accent];
             return (
-            <Reveal key={s.id} as="li" delay={0.08 + i * 0.08} className="self-start">
-              <article className="group relative flex flex-col rounded-2xl border border-ink/[0.08] bg-white/70 p-6 backdrop-blur-sm transition-transform duration-500 ease-out-expo hover:-translate-y-1 sm:p-8">
+            <Reveal key={s.id} as="li" delay={0.08 + i * 0.08}>
+              <article className="group relative flex h-full flex-col rounded-2xl border border-ink/[0.08] bg-white/70 p-6 backdrop-blur-sm transition-transform duration-500 ease-out-expo hover:-translate-y-1 sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <span className={`font-display text-fluid-eyebrow font-medium uppercase tracking-[0.22em] ${accentCls.text}`}>
