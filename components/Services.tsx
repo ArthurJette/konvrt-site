@@ -315,7 +315,7 @@ export default function Services() {
             const accentCls = ACCENT_CLASSES[s.accent];
             return (
             <Reveal key={s.id} as="li" delay={0.08 + i * 0.08} className="self-start">
-              <article className="group relative flex h-full flex-col rounded-2xl border border-ink/[0.08] bg-white/70 p-6 backdrop-blur-sm transition-transform duration-500 ease-out-expo hover:-translate-y-1 sm:p-8">
+              <article className="group relative flex flex-col rounded-2xl border border-ink/[0.08] bg-white/70 p-6 backdrop-blur-sm transition-transform duration-500 ease-out-expo hover:-translate-y-1 sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <span className={`font-display text-fluid-eyebrow font-medium uppercase tracking-[0.22em] ${accentCls.text}`}>
@@ -345,7 +345,7 @@ export default function Services() {
                   {s.tagline}
                 </p>
 
-                <details className="group/details mt-6 md:mt-auto">
+                <details className="group/details mt-6">
                   <summary className="flex cursor-pointer list-none items-center gap-1.5 font-display text-fluid-body font-medium text-primary/90 underline-offset-8 transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg [&::-webkit-details-marker]:hidden">
                     <span className="group-open/details:hidden">
                       Voir le détail
@@ -373,7 +373,7 @@ export default function Services() {
                   )}
                 </details>
 
-                <div className="mt-auto flex flex-wrap items-center justify-end gap-3 border-t border-ink/[0.06] pt-6 sm:pt-7">
+                <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-ink/[0.06] pt-6 sm:pt-7">
                   <a
                     href={s.ctaHref ?? mailtoWithSubject(s.ctaSubject ?? "Prise de contact — KONVRT")}
                     className={`group/cta inline-flex items-center gap-1.5 font-display text-fluid-body font-medium underline-offset-8 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${accentCls.cta}`}
