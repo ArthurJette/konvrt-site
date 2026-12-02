@@ -3,9 +3,7 @@ import ContactForm from "./ContactForm";
 import Founder from "./Founder";
 import Reveal from "./Reveal";
 
-const EMAIL = "arthur_jette@outlook.fr";
-const PHONE_DISPLAY = "06 45 43 57 60";
-const PHONE_TEL = "+33645435760";
+const EMAIL = "arthur.jette@konvrt.fr";
 const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent(
   "Prise de contact — KONVRT"
 )}`;
@@ -72,12 +70,6 @@ export default function Contact() {
                   className="font-display text-sm font-medium text-muted underline-offset-8 transition-colors hover:text-primary hover:underline"
                 >
                   Vous préférez écrire directement ? {EMAIL}
-                </a>
-                <a
-                  href={`tel:${PHONE_TEL}`}
-                  className="text-sm text-muted/80 underline-offset-8 transition-colors hover:text-primary hover:underline"
-                >
-                  ou par téléphone &middot; {PHONE_DISPLAY}
                 </a>
               </div>
             </div>

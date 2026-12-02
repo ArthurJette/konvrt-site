@@ -16,6 +16,7 @@ const config: Config = {
           hover: "#4338CA",
         },
         accent: "#7C3AED",
+        academy: "#0D9488",
       },
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],

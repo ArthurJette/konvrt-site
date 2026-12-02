@@ -50,7 +50,7 @@ const faq: QA[] = [
   {
     question: "Comment demander un devis, un audit ou une formation ?",
     answer:
-      "Via le formulaire de contact en bas de page, directement par email à arthur_jette@outlook.fr, ou par téléphone. Les boutons « Demander un audit », « Demander un devis » et « Découvrir ACADEMY » de cette page pointent vers le formulaire avec l'offre déjà présélectionnée.",
+      "Via le formulaire de contact en bas de page, ou directement par email à arthur.jette@konvrt.fr. Les boutons « Demander un audit », « Demander un devis » et « Découvrir ACADEMY » de cette page pointent vers le formulaire avec l'offre déjà présélectionnée.",
   },
 ];
 

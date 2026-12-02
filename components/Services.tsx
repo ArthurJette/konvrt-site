@@ -25,9 +25,10 @@ type Service = {
   ctaHref?: string;
   jsonLdDescription: string;
   icon: "siteweb" | "operator" | "academy";
+  accent: "primary" | "accent" | "academy";
 };
 
-const EMAIL = "arthur_jette@outlook.fr";
+const EMAIL = "arthur.jette@konvrt.fr";
 
 function mailtoWithSubject(subject: string) {
   return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
@@ -64,6 +65,7 @@ const services: Service[] = [
     jsonLdDescription:
       "Système OPERATOR pour TPE et PME, en trois phases séquentielles — chacune vendable seule : Audit Commercial & Marketing pour identifier ce qui freine la croissance, Audit Technique & Automatisation pour cartographier les process et outils et prioriser les automatisations, Construction des automatisations pour prendre en charge les tâches répétitives.",
     icon: "operator",
+    accent: "primary",
   },
   {
     id: "siteweb",
@@ -86,6 +88,7 @@ const services: Service[] = [
     jsonLdDescription:
       "Site internet pour TPE et PME : pensé pour convertir dès la première visite, visibilité renforcée sur les moteurs de recherche et les moteurs de réponse conversationnels, mise à jour automatique sans intervention.",
     icon: "siteweb",
+    accent: "accent",
   },
   {
     id: "academy",
@@ -108,17 +111,51 @@ const services: Service[] = [
     jsonLdDescription:
       "Formation, sensibilisation et coaching à l'intelligence artificielle pour les dirigeants et les équipes de TPE/PME/PMI : diagnostic de maturité IA, sensibilisation des dirigeants, formation des collaborateurs par métier, coaching et accompagnement continu.",
     icon: "academy",
+    accent: "academy",
   },
 ];
 
-function ServiceIcon({ variant }: { variant: Service["icon"] }) {
+const ACCENT_CLASSES: Record<
+  Service["accent"],
+  { text: string; chipBorder: string; chipBg: string; cta: string; ctaHover: string }
+> = {
+  primary: {
+    text: "text-primary",
+    chipBorder: "border-primary/15",
+    chipBg: "bg-primary/[0.05]",
+    cta: "text-primary/90 hover:text-primary",
+    ctaHover: "hover:text-primary-hover",
+  },
+  accent: {
+    text: "text-accent",
+    chipBorder: "border-accent/15",
+    chipBg: "bg-accent/[0.05]",
+    cta: "text-accent/90 hover:text-accent",
+    ctaHover: "hover:text-accent",
+  },
+  academy: {
+    text: "text-academy",
+    chipBorder: "border-academy/15",
+    chipBg: "bg-academy/[0.05]",
+    cta: "text-academy/90 hover:text-academy",
+    ctaHover: "hover:text-academy",
+  },
+};
+
+function ServiceIcon({
+  variant,
+  className = "text-primary",
+}: {
+  variant: Service["icon"];
+  className?: string;
+}) {
   if (variant === "siteweb") {
     // Signal minimaliste : point central + arcs concentriques (idée de portée / diffusion)
     return (
       <svg
         aria-hidden
         viewBox="0 0 32 32"
-        className="h-7 w-7 text-primary"
+        className={`h-7 w-7 ${className}`}
         fill="none"
         stroke="currentColor"
         strokeWidth={1.25}
@@ -138,7 +175,7 @@ function ServiceIcon({ variant }: { variant: Service["icon"] }) {
       <svg
         aria-hidden
         viewBox="0 0 32 32"
-        className="h-7 w-7 text-primary"
+        className={`h-7 w-7 ${className}`}
         fill="none"
         stroke="currentColor"
         strokeWidth={1.25}
@@ -156,7 +193,7 @@ function ServiceIcon({ variant }: { variant: Service["icon"] }) {
     <svg
       aria-hidden
       viewBox="0 0 32 32"
-      className="h-7 w-7 text-primary"
+      className={`h-7 w-7 ${className}`}
       fill="none"
       stroke="currentColor"
       strokeWidth={1.25}
@@ -273,21 +310,23 @@ export default function Services() {
         </div>
 
         {/* Grille des trois cartes */}
-        <ul className="mt-14 grid grid-cols-1 gap-5 sm:mt-16 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
-          {services.map((s, i) => (
+        <ul className="mt-14 grid grid-cols-1 gap-5 sm:mt-16 lg:grid-cols-3 lg:gap-6">
+          {services.map((s, i) => {
+            const accentCls = ACCENT_CLASSES[s.accent];
+            return (
             <Reveal key={s.id} as="li" delay={0.08 + i * 0.08}>
               <article className="group relative flex h-full flex-col rounded-2xl border border-ink/[0.08] bg-white/70 p-6 backdrop-blur-sm transition-transform duration-500 ease-out-expo hover:-translate-y-1 sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <span className="font-display text-fluid-eyebrow font-medium uppercase tracking-[0.22em] text-primary">
+                    <span className={`font-display text-fluid-eyebrow font-medium uppercase tracking-[0.22em] ${accentCls.text}`}>
                       {s.eyebrow}
                     </span>
                     <h3 className="mt-3 pb-[0.25em] font-display text-fluid-h3 font-semibold leading-[1.5] tracking-tight text-ink">
                       {s.title}
                     </h3>
                   </div>
-                  <div className="shrink-0 rounded-xl border border-ink/[0.06] bg-white/80 p-2.5">
-                    <ServiceIcon variant={s.icon} />
+                  <div className={`shrink-0 rounded-xl border p-2.5 ${accentCls.chipBorder} ${accentCls.chipBg}`}>
+                    <ServiceIcon variant={s.icon} className={accentCls.text} />
                   </div>
                 </div>
 
@@ -337,7 +376,7 @@ export default function Services() {
                 <div className="mt-auto flex flex-wrap items-center justify-end gap-3 border-t border-ink/[0.06] pt-6 sm:pt-7">
                   <a
                     href={s.ctaHref ?? mailtoWithSubject(s.ctaSubject ?? "Prise de contact — KONVRT")}
-                    className="group/cta inline-flex items-center gap-1.5 font-display text-fluid-body font-medium text-primary underline-offset-8 transition-colors hover:text-primary-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                    className={`group/cta inline-flex items-center gap-1.5 font-display text-fluid-body font-medium underline-offset-8 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${accentCls.cta}`}
                   >
                     {s.ctaLabel}
                     <span
@@ -350,7 +389,8 @@ export default function Services() {
                 </div>
               </article>
             </Reveal>
-          ))}
+            );
+          })}
         </ul>
 
         {/* Bandeau combo — visuellement distinct sans casser la grille */}

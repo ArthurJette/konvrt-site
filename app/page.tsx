@@ -2,7 +2,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Positionnement from "@/components/Positionnement";
 import Services from "@/components/Services";
-import Realisations from "@/components/Realisations";
+// import Realisations from "@/components/Realisations"; // Masqué temporairement (02/12/2026) — pas encore de cas client réel, à réactiver dès qu'on en a un
 import Pourquoi from "@/components/Pourquoi";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
@@ -16,7 +16,7 @@ export default function Page() {
       <Hero />
       <Positionnement />
       <Services />
-      <Realisations />
+      {/* <Realisations /> */}
       <Pourquoi />
       <FAQ />
       <Contact />

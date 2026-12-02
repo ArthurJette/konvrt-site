@@ -323,7 +323,7 @@ export default function AcademyPage() {
               </Reveal>
             </div>
 
-            <ul className="mt-14 grid grid-cols-1 gap-5 sm:mt-16 md:grid-cols-2 md:gap-6">
+            <ul className="mt-14 grid grid-cols-1 gap-5 sm:mt-16 lg:grid-cols-2 lg:gap-6">
               {prestations.map((p, i) => (
                 <Reveal key={p.title} as="li" delay={0.08 + i * 0.06}>
                   <article className="group relative flex h-full flex-col rounded-2xl border border-ink/[0.08] bg-white/70 p-6 backdrop-blur-sm transition-transform duration-500 ease-out-expo hover:-translate-y-1 sm:p-8">

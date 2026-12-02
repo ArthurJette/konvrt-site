@@ -49,10 +49,10 @@ export default function MentionsLegales() {
               </h2>
               <p className="mt-3">
                 <a
-                  href="mailto:arthur_jette@outlook.fr"
+                  href="mailto:arthur.jette@konvrt.fr"
                   className="underline-offset-8 transition-colors hover:text-primary hover:underline"
                 >
-                  arthur_jette@outlook.fr
+                  arthur.jette@konvrt.fr
                 </a>
               </p>
             </section>

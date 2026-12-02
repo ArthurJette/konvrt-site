@@ -4,7 +4,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-16 pb-16 sm:pt-32 sm:pb-32 lg:pt-40 lg:pb-40"
+      className="relative overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-32 lg:pt-40 lg:pb-40"
     >
       {/* Very subtle indigo/violet ambient glow — no gimmicks */}
       <div

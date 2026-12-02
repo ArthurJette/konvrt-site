@@ -15,7 +15,7 @@ const anchors: Array<{ href: string; label: string }> = [
 /**
  * Sticky top nav — se contracte au scroll pour libérer de l'espace.
  * Placée en tout premier dans la page (avant <Hero />).
- * En dessous de md, la nav se replie dans un menu hamburger.
+ * En dessous de lg, la nav se replie dans un menu hamburger.
  */
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,7 +31,7 @@ export default function Header() {
 
   // Ferme le menu mobile si l'écran repasse en desktop (resize/rotation).
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onChange = () => setMenuOpen(false);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -78,7 +78,7 @@ export default function Header() {
 
         <nav
           aria-label="Navigation principale"
-          className="hidden items-center gap-8 md:flex"
+          className="hidden items-center gap-8 lg:flex"
         >
           {anchors.map((a) => (
             <a
@@ -112,7 +112,7 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((v) => !v)}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/[0.08] bg-white/70 text-ink transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/[0.08] bg-white/70 text-ink transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg lg:hidden"
           >
             <span className="relative block h-3.5 w-4">
               <span
@@ -149,7 +149,7 @@ export default function Header() {
             animate={reduce ? { opacity: 1 } : { opacity: 1, height: "auto" }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-ink/[0.08] bg-bg/95 backdrop-blur-md md:hidden"
+            className="overflow-hidden border-t border-ink/[0.08] bg-bg/95 backdrop-blur-md lg:hidden"
           >
             <ul className="mx-auto flex w-full max-w-content flex-col px-5 py-4 sm:px-8">
               {anchors.map((a) => (
