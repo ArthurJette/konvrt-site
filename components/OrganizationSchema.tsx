@@ -10,7 +10,12 @@ export default function OrganizationSchema() {
     name: "KONVRT",
     url: SITE_URL,
     description: DESCRIPTION,
-    // TODO: ajouter "logo": `${SITE_URL}/logo.png` une fois un asset image dédié disponible
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/brand/logo-mark.png`,
+      width: 512,
+      height: 512,
+    },
     sameAs: [LINKEDIN_URL],
     contactPoint: [
       {
