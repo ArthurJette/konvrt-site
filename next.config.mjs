@@ -2,9 +2,14 @@
 const nextConfig = {
   reactStrictMode: true,
   async headers() {
+    // En dev, React a besoin de eval() pour reconstruire les stack traces de
+    // debug (jamais utilisé en production — voir la doc React). Sans
+    // 'unsafe-eval' ici, Next.js logue une erreur console inoffensive mais
+    // bruyante en local. On ne relâche donc le CSP que hors production.
+    const isDev = process.env.NODE_ENV !== "production";
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'",
+      `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
