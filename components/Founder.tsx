@@ -25,7 +25,7 @@ export default function Founder() {
     <Reveal delay={0.06}>
       <div className="mx-auto flex max-w-xl flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-6 sm:text-left">
         <div className="relative h-28 w-28 shrink-0 sm:h-36 sm:w-36">
-          <div className="h-full w-full overflow-hidden rounded-2xl shadow-[0_12px_30px_-10px_rgba(15,23,42,0.18)] ring-1 ring-ink/[0.08]">
+          <div className="relative h-full w-full overflow-hidden rounded-2xl shadow-[0_12px_30px_-10px_rgba(15,23,42,0.18)] ring-1 ring-ink/[0.08]">
             <Image
               src="/arthur.jpg"
               alt="Arthur Jette, fondateur de KONVRT"
