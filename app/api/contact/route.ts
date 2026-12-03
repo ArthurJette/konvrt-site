@@ -4,6 +4,38 @@ import { EMAIL } from "@/lib/site";
 
 export const runtime = "nodejs";
 
+// Limitation de débit — en mémoire par instance (suffisant pour un petit
+// volume ; pas de dépendance externe). 5 requêtes / 10 minutes par IP.
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+const hits = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const timestamps = (hits.get(ip) ?? []).filter(
+    (t) => now - t < RATE_LIMIT_WINDOW_MS
+  );
+  if (timestamps.length >= RATE_LIMIT_MAX) {
+    hits.set(ip, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  hits.set(ip, timestamps);
+  // Purge occasionnelle pour éviter une fuite mémoire sur le long terme.
+  if (hits.size > 5000) {
+    for (const [key, times] of hits) {
+      if (times.every((t) => now - t >= RATE_LIMIT_WINDOW_MS)) hits.delete(key);
+    }
+  }
+  return false;
+}
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0].trim();
+  return request.headers.get("x-real-ip") ?? "unknown";
+}
+
 const OFFERS = new Set(["operator", "presence", "academy", "autre"]);
 const OFFER_LABELS: Record<string, string> = {
   operator: "OPERATOR",
@@ -30,6 +62,14 @@ function isValidEmail(value: string) {
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  if (isRateLimited(ip)) {
+    return NextResponse.json(
+      { ok: false, error: "Trop de demandes. Réessayez dans quelques minutes." },
+      { status: 429 }
+    );
+  }
+
   let body: Payload;
   try {
     body = (await request.json()) as Payload;
