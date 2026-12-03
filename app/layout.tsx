@@ -53,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={`${spaceGrotesk.variable} ${dmSans.variable}`}>
+    <html lang="fr" data-scroll-behavior="smooth" className={`${spaceGrotesk.variable} ${dmSans.variable}`}>
       <body className="font-sans bg-bg text-ink antialiased">
         <OrganizationSchema />
         {children}
